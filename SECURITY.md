@@ -1,19 +1,13 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+This repository is a starter template, not a deployed service. Security fixes target the current default branch; no versioned support commitment is implied.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting vulnerabilities
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+Use the repository Security tab and **Report a vulnerability** if private vulnerability reporting is enabled. If unavailable, ask the maintainer through a public issue for a private reporting channel without including vulnerability details, credentials, or personal data.
 
-## Reporting a Vulnerability
+Include affected revision, impact, and safe reproduction steps in the private report. Do not exploit production systems or disclose sensitive information publicly. The maintainer will triage reports as availability permits; no guaranteed response time is promised.
 
-Use this section to tell people how to report a vulnerability.
+## Maintainer checklist
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Enable private vulnerability reporting where available. Review dependency and code scanning alerts, rotate exposed credentials promptly, and document remediation. Configure project-specific support and reporting policies before release.

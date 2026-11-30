@@ -19,15 +19,24 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Check whitespace errors
-        run: git diff --check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            BASE_SHA=$(git hash-object -t tree /dev/null)
+          fi
+          git diff --check "$BASE_SHA" "$HEAD_SHA"
 
       - name: Verify required guidance files
-        shell: bash
         run: |
           set -euo pipefail
-          for file in README.md AGENTS.md CONTRIBUTING.md SECURITY.md docs/first-project-setup.md docs/solo-developer-workflow.md; do
+          for file in README.md AGENTS.md CONTRIBUTING.md SECURITY.md LICENSE ACCESSIBILITY.md CODE_OF_CONDUCT.md docs/first-project-setup.md docs/solo-developer-workflow.md; do
             test -s "$file" || { echo "::error file=$file::Required file is missing or empty"; exit 1; }
           done
 
