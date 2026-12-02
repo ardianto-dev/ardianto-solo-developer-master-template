@@ -2,7 +2,7 @@
 <img src="./ardianto.png" alt="ardianto" width="120" />
 
 # ardianto
-## solo-developer-master-template
+## solo developer master template
 </div>
 
 A lightweight, stack-agnostic GitHub starter for a solo developer. This template contains guidance and automation, not a runnable application.
